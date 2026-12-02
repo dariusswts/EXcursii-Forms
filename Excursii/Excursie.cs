@@ -37,7 +37,7 @@ namespace Excursii
             destinatie=campuri[0];
             tara=campuri[1];
             zile = int.Parse(campuri[2]);
-            pretPeZi=int.Parse(campuri[3] );
+            pretPeZi = double.Parse(campuri[3]);
             locuri = int.Parse(campuri[4]);
             confirmata =bool.Parse(campuri[5]);
             ghid=campuri[6];
@@ -72,19 +72,24 @@ namespace Excursii
         }
         public string Desriere()
         {
-            string text = "Destinatie: " + destinatie + ", " + tara + "\n";
-            text = text + "Durata: " + zile + " zile" + "\n";
-            text = text + "Total: " + calcultotal() + " lei" + "\n";
-            text = text + "Locuri libere: " + locuri;
+            string s;
+
+            s = "Destinatie: " + destinatie + ", " + tara + "\r\n";
+            s = s + "Durata: " + zile + " zile\r\n";
+            s = s + "Pret pe zi: " + pretPeZi + " lei\r\n";
+            s = s + "Total: " + calcultotal() + " lei\r\n";
+            s = s + "Locuri libere: " + locuri + "\r\n";
+
             if (confirmata == true)
             {
-                text = text + "Confirmata:  da ";
+                s = s + "Confirmata: da";
             }
             else
             {
-                text = text + "Confirmata:  da ";
+                s = s + "Confirmata: nu";
             }
-            return text;
+
+            return s;
         }
 
 

@@ -28,28 +28,31 @@ namespace Excursii
 
         }
 
-   
-   
 
-        public  void  IncarcaExcursiiFisier()
+
+
+        public void IncarcaExcursiiFisier()
         {
+            lista.Clear();
 
-            this.lista.Clear();
-            
-            StreamReader streamreadear = new StreamReader("excursii.txt");
+            StreamReader sr = new StreamReader("excursii.txt");
             string linie;
-            
-            while ((linie=streamreadear.ReadLine()) != null) {
-                Excursie a = new Excursie(linie);
-                this.lista.Add(a);
 
+            while ((linie = sr.ReadLine()) != null)
+            {
+                Excursie a = new Excursie(linie);
+                lista.Add(a);
             }
+
+            sr.Close();
         }
 
-        
+
 
         private void ExcursiiForm_Load(object sender, EventArgs e)
         {
+            IncarcaExcursiiFisier();
+            CreateColumns();
 
         }
 
@@ -83,16 +86,14 @@ namespace Excursii
         {
             dataGridView1.Columns.Clear();
 
-            dataGridView1.Columns.Add("destinatie", "Destinatie");
+            dataGridView1.Columns.Add("destinatie", "Destinatia");
             dataGridView1.Columns.Add("tara", "Tara");
             dataGridView1.Columns.Add("zile", "Zile");
-            dataGridView1.Columns.Add("pretPeZi", "Pret pe zi");
-            dataGridView1.Columns.Add("locuri", "Locuri");
+            dataGridView1.Columns.Add("pretPeZi", "Pret pe zi (lei)");
+            dataGridView1.Columns.Add("total", "Total (lei)");
+            dataGridView1.Columns.Add("locuri", "Locuri libere");
             dataGridView1.Columns.Add("confirmata", "Confirmata");
             dataGridView1.Columns.Add("ghid", "Ghid");
-
-            
-
         }
 
         private void btnDetali_Click(object sender, EventArgs e)
@@ -121,10 +122,7 @@ namespace Excursii
 
         public void IncarcaDataGridView()
         {
-
             dataGridView1.Rows.Clear();
-
-            IncarcaExcursiiFisier();
 
             for (int i = 0; i < lista.Count; i++)
             {
@@ -133,6 +131,7 @@ namespace Excursii
                     lista[i].tara,
                     lista[i].zile,
                     lista[i].pretPeZi,
+                    lista[i].calcultotal(),
                     lista[i].locuri,
                     lista[i].confirmata,
                     lista[i].ghid
@@ -144,13 +143,22 @@ namespace Excursii
         public void IncarcaLista()
         {
             lstExcursii.Items.Clear();
-            IncarcaExcursiiFisier();
+
+            int nr = 0;
+
             for (int i = 0; i < lista.Count; i++)
             {
-                lstExcursii.Items.Add(lista[i].destinatie + "- (" + lista[i].tara + ") -" + lista[i].zile + " zile-" + lista[i].pretPeZi);
+                lstExcursii.Items.Add(lista[i].afisare());
+
+                if (lista[i].confirmata == true)
+                {
+                    nr++;
+                }
             }
-            lblStare.Text = "Numar excursii: " + lista.Count;
+
+            lblStare.Text = lista.Count + " excursii, " + nr + " confirmate";
         }
+
     }
     
 }
